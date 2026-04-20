@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=240, initial-scale=1, user-scalable=no">
+<title>Matrix</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+  width: 240px;
+  height: 282px;
+  overflow: hidden;
+  background: #000;
+}
+
+#grid {
+  position: absolute;
+  top: 0; left: 0;
+  width: 240px;
+  height: 282px;
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  height: 14px;
+  line-height: 14px;
+}
+
+.cell {
+  width: 12px;
+  height: 14px;
+  font: bold 12px/14px monospace;
+  text-align: center;
+  color: #000;
+  white-space: pre;
+}
+
+/* theme indicator */
+#bar {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0%;
+  height: 2px;
+  background: currentColor;
+  transition: width 0.3s;
+  opacity: 0;
+}
+#bar.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="grid"></div>
+<div id="bar"></div>
+<script src="rain.js"></script>
+</body>
+</html>

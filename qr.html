@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix — Install on R1</title>
+<style>
+  body {
+    background: #000;
+    color: #00ff41;
+    font-family: monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    gap: 16px;
+  }
+  h1 { font-size: 20px; letter-spacing: 3px; }
+  p  { font-size: 12px; opacity: 0.5; }
+  canvas { border: 3px solid #00ff41; }
+  .hint { font-size: 11px; opacity: 0.4; text-align: center; max-width: 260px; }
+</style>
+</head>
+<body>
+<h1>MATRIX RAIN</h1>
+<p>Scan with your Rabbit R1</p>
+<div id="qr"></div>
+<p class="hint">Creations → + → Scan QR</p>
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script>
+QRCode.toCanvas(
+  JSON.stringify({
+    title: "Matrix Rain",
+    url: "https://bitm4ps.github.io/r1-matrix/",
+    description: "Digital rain. Scroll = speed · PTT = color",
+    iconUrl: "",
+    themeColor: "#00ff41"
+  }),
+  { width: 280, margin: 2, color: { dark: '#00ff41', light: '#000000' } },
+  (err, c) => {
+    if (err) return;
+    document.getElementById('qr').appendChild(c);
+  }
+);
+</script>
+</body>
+</html>
